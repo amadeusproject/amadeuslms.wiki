@@ -1,3 +1,5 @@
+The **log system** is used to collect important information about Amadeus's users profile, giving the possibility to know which parts are more accessed and how much time are spent on it, among other things. With this bunch of information we are able to improve the students learning by telling him directions to increase his grades.
+
 ### Dependencies
 
 To be able to use the _**log system**_ you'll need import in the **views.py** file of your app the following packages:
