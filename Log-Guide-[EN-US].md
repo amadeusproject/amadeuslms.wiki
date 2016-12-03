@@ -137,3 +137,93 @@ To be able to use the _**log system**_ you'll need import in the **views.py** fi
 
 		        return context
        ```
+
+* _**Function-Based Views**_:
+  - To get _**log_system**_ working with _function-based views_ all you have to do is to add the following decorator:  
+
+    ```python
+       @log_decorator("", "", "")
+    ```
+       In it, the first parameter refers to _**log_component**_; the second to _**log_action**_; e the third to _**log_resource**_;
+
+       **Obs.:** To populate the _**log_context**_ all you need is, in the body of your function, add it in the request parameter "log_context". In code:
+
+    ```python
+       log_context = {}
+       log_context['course_id'] = course.id
+       log_context['course_name'] = course.name
+       log_context['course_slug'] = course.slug
+       log_context['course_category_id'] = course.category.id
+       log_context['course_category_name'] = course.category.name
+
+       request.log_context = log_context
+    ```
+
+       The full code would be something like this:
+
+    ```python
+       #imports and other functions
+       @log_decorator("course", "subscribe", "course")
+       def subscribe_course(request, slug):
+          course = get_object_or_404(Course, slug = slug)
+
+          course.students.add(request.user)
+          log_context = {}
+          log_context['course_id'] = course.id
+          log_context['course_name'] = course.name
+          log_context['course_slug'] = course.slug
+          log_context['course_category_id'] = course.category.id
+          log_context['course_category_name'] = course.category.name
+
+          request.log_context = log_context
+
+          return JsonResponse({"status": "ok", "message": _("Successfully subscribed to the course!")})
+    ```
+
+  - If you want to store the time spent by the user you'll need to change the decorator to:  
+    **Obs.:** This is recommended in ajax requests, if this is not the case you should consider using Class-Based Views
+
+    ```python
+       @log_decorator_ajax("", "", "")
+    ```
+       **Obs.:** The parameters are the same as in _**log_decorator**_.
+
+       In addition to it you'll need to add to your log_context:
+
+    ```python
+       log_context['timestamp_start'] = str(int(time.time()))
+       log_context['timestamp_end'] = "-1"
+    ```
+       
+       And get the last generated log id to pass to response:
+    
+    ```python
+       log_id = Log.objects.latest('id').id
+
+       response = JsonResponse({"message": "ok", "log_id": log_id})
+    ```
+
+       The full code would be similar to this:
+
+    ```python
+       @log_decorator_ajax("courses", "viewed", "topic")
+       def topic_log(request, topic):
+          topic = get_object_or_404(Topic, id = topic)
+          log_context = {}
+          log_context['topic_id'] = topic.id
+          log_context['topic_name'] = topic.name
+          log_context['topic_slug'] = topic.slug
+          log_context['subject_id'] = topic.subject.id
+          log_context['subject_name'] = topic.subject.name
+          log_context['subject_slug'] = topic.subject.slug
+          log_context['timestamp_start'] = str(int(time.time()))
+          log_context['timestamp_end'] = "-1"
+          
+          request.log_context = log_context
+          
+          log_id = Log.objects.latest('id').id
+
+          response = JsonResponse({"message": "ok", "log_id": log_id})
+
+          return response
+    ```
