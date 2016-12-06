@@ -45,7 +45,7 @@ To be able to use the _**log system**_ you'll need import in the **views.py** fi
       ```
       **Obs².:** All information putted in log_context should be json serializable (It's recommended to use only strings)
 
-   - With the fields fulfilled the attributes you'll need to call in one of your methods (the same as you used to populate the log_context) the following function:
+   - With the attributes you'll need to call in one of your methods (the same as you used to populate the log_context) the following function:
       ```python
          super(ClassViewName, self).createLog(self.request.user, self.log_component, self.log_action, self.log_resource, self.log_context)
       ```
@@ -144,7 +144,7 @@ To be able to use the _**log system**_ you'll need import in the **views.py** fi
     ```python
        @log_decorator("", "", "")
     ```
-       In it, the first parameter refers to _**log_component**_; the second to _**log_action**_; e the third to _**log_resource**_;
+       In it, the first parameter refers to _**log_component**_; the second to _**log_action**_; and the third to _**log_resource**_;
 
        **Obs.:** To populate the _**log_context**_ all you need is, in the body of your function, add it in the request parameter "log_context". In code:
 
@@ -180,15 +180,15 @@ To be able to use the _**log system**_ you'll need import in the **views.py** fi
           return JsonResponse({"status": "ok", "message": _("Successfully subscribed to the course!")})
     ```
 
-  - If you want to store the time spent by the user you'll need to change the decorator to:  
-    **Obs.:** This is recommended in ajax requests, if this is not the case you should consider using Class-Based Views
+  - If you want to store the time spent by the user you need to change the decorator to:  
+    **Obs.:** This is recommended in ajax requests, if this is not the case you should consider using Class-Based Views instead.
 
     ```python
        @log_decorator_ajax("", "", "")
     ```
        **Obs.:** The parameters are the same as in _**log_decorator**_.
 
-       In addition to it you'll need to add to your log_context:
+       In addition to it you need to add to your log_context:
 
     ```python
        log_context['timestamp_start'] = str(int(time.time()))
