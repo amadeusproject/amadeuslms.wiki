@@ -30,7 +30,7 @@ Para ser capaz de usar o _**sistema de log**_ você precisará importar no arqui
               log_resource = ""
               log_component = ""
               log_context = {}
-              #other attributes
+              #outros atributos
       ```
 
       **Obs.:** O atributo _**log_context**_ deve ser explicitamente declarado na sessão de atributos da classe para ser acessado nos métodos da classe para populá-lo. Para seu preenchimento você pode usar qualquer método da Class-Based View (_form_valid_, _dispatch_, _get_success_url_) desde que você tenha toda a informação necessária nele. Em código:
@@ -40,7 +40,7 @@ Para ser capaz de usar o _**sistema de log**_ você precisará importar no arqui
               def get_success_url(self):
                     #alguma rotina/definicoes
                     self.log_context['key'] = value
-                    #possibly more log_context info
+                    #possivelmente mais informacoes de log_context
                     #outras rotinas/definicoes do metodo
       ```
       **Obs².:** Toda informação colocada no log_context deve serializável para json (É recomendável usar apenas strings)
