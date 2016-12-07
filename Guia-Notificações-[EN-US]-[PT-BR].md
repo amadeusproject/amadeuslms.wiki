@@ -58,18 +58,20 @@ def createNotification(self, message='', actor=None, users = User.objects.all(),
 		resource_name='', resource_link=''): #the default will be a broadcast
 ```
 
-* It's parameters:
- * Message: A string that the system wants to deliver with the notification.
- * actor = The user that is performing the action, so other users can know who did what.
- * users = Those who are receiving the notification
- * resource_slug = This is used to get a unique resource that the actor is acting upon.
- * action_slug = This is used to get a unique action that the actor is doing (Example: "creating", "editing", "post"
- * resource_name = This is used in case the resource is a brand new one, so the notification has to create it and thus a name has to be provided.
- * resource_link = Here it's where we gave the url transformed from django to the resource, so when the user receives a notification, it can access the resource through the url in a quick way.
+* Parâmetros:
+ * Message: Uma string que o sistema irá enviar sobre a notificação.
+ * actor =  O usuário que está realizando a ação, assim outros usuários saberão quem fez o que.
+ * users = Aqueles que irão receber a notificação
+ * resource_slug = Isto é usado para saber o Resource único que o actor está agindo sobre.
+ * action_slug = Isto é usado para saber o Action único que o actor está realizando, (Exemploes: "criando", "editando", "postando").
+ * resource_name = Resource_name é usado no caso de um novo recurso, assim não há problemas ao criar uma notificação.
+
+ * resource_link = resource_link é a url formada pelo django para acessar o recurso da melhor forma possível, assim o usuário não tem problemas para achar onde(resource) a ação(Action) foi feita.
 
 
 
-And to call createNotification:
+
+E para chamar createNotification:
 
 Example:
 ``` python
@@ -80,4 +82,5 @@ super(CreateTopicView, self).createNotification("Topic "+ self.object.name + " w
 
 * **Import notification_decorator from core.decorators**
 
-It's signature is similar from the mixin and does the same thing, as it is a decorator, it works for CBV (Class Based View) methods or FBVs (Function Based View). We haven't used decorators on notifications but the parameters are the same as the createNotification from Mixin.
+Sua assinatura é similar ao do mixing e faz a mesma coisa, é um decorator, então funciona para quando for subescrever métodos em CBV ou FBV ou em qualquer outra função onde o decorator da notificação seja importante.
+Segue o link para o uso de decorators: https://wiki.python.org/moin/PythonDecorators
