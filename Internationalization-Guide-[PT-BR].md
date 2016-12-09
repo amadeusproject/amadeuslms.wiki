@@ -17,6 +17,14 @@ O sistema de internacionalização está ativo por padrão. Em caso de otimizaç
 
 * **Adicionando rótulos ao template**
 
+Os templates são marcados através de template tags. A primeira template tag é `{% load i18n %}` e deve ser inserida no topo de cada template o qual deve ser traduzido, ainda que esse template herdar de um template que já possua a tag. 
+
+Em seguida, cada termo que deve ser traduzido deve possuir o template tag `{% trans %}`, como por exemplo:
+```python
+1 <title>{% trans "This is the title." %}</title>
+2 <title>{% trans myvar %}</title>
+```
+A template tag `{% trans %}` pode ser inserida em valores constantes ou variáveis.
 
 
 * **Gerando arquivos de tradução**
