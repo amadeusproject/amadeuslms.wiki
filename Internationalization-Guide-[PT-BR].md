@@ -13,6 +13,15 @@ O sistema de internacionalização está ativo por padrão. Em caso de otimizaç
 
 * **Adicionando rótulos ao código em Python**
 
+Para demarcar que texto deve ser traduzido no código Python, é utilizado a função `ugettext_lazy` , importada do `django.utils.translation`. É uma prática comum utilizar o alias `_` ao importar para facilitar a escrita. O  `ugettext_lazy` pode ser utilizada para traduzir constantes e variáveis tanto em models, quanto em views, como no exemplo a seguir:
+
+```python
+1 from django.db import models
+2 from django.utils.translation import ugettext_lazy as _
+3 
+4 class MyThing(models.Model):
+5     name = models.CharField(help_text=_('This is the help text'))
+```
 
 
 * **Adicionando rótulos ao template**
