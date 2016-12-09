@@ -4,7 +4,7 @@ O **sistema de log** é usado para coletar informações importantes sobre o per
 
 Para ser capaz de usar o _**sistema de log**_ você precisará importar no arquivo **views.py** do seu app os seguintes pacotes:
 
-* _**LogMixin**_ de **core.models**: usado para ativar o sistema de log em Class-Based Views;
+* _**LogMixin**_ de **core.mixins**: usado para ativar o sistema de log em Class-Based Views;
 * _**log_decorator**_ de **core.decorators**: usado para ativar o sistema de log em Function-Based Views;
 * _**log_decorator_ajax**_ de **core.decorators**: usado para ativar o sistema de log em Function-Based Views que são ativados por componentes ajax como _accordion_ ou _collapse_ no caso de você precisar armazenar quanto tempo o usuário passou com aquele componente aberto;
 * _**Log**_ from **core.models**: usado caso você necessite armazenar o tempo gasto pelo usuário na página;
