@@ -26,9 +26,9 @@ Para demarcar que texto deve ser traduzido no código Python, é utilizado a fun
 
 * **Adicionando rótulos ao template**
 
-Os templates são marcados através de template tags. A primeira template tag é `{% load i18n %}` e deve ser inserida no topo de cada template o qual deve ser traduzido, ainda que esse template herdar de um template que já possua a tag. 
+Os templates são marcados através de template tags. A primeira template tag é `{% load i18n %}` e deve ser inserida no topo de cada template o qual deve ser traduzido, ainda que esse template herde de um template que já possua a tag. 
 
-Em seguida, cada termo que deve ser traduzido deve possuir o template tag `{% trans %}`, como por exemplo:
+Em seguida, cada termo que deve ser traduzido deve possuir a template tag `{% trans %}`, como por exemplo:
 ```python
 1 <title>{% trans "This is the title." %}</title>
 2 <title>{% trans myvar %}</title>
@@ -42,7 +42,7 @@ Para gerar os arquivos de tradução, basta executar através do diretório raí
 ```shell
 $ django-admin makemessages -l pt_BR
 ``` 
-Onde "pt_BR" é a língua desejada para obter a tradução. Como resultado, será gerado (ou atualizado) dentro de cada app do Amadeus o arquivo `locale/pt_BR/LC_MESSAGES/django.po`
+Onde "pt_BR" é a língua desejada para obter a tradução. Como resultado, será gerado dentro de cada app do Amadeus o arquivo `locale/pt_BR/LC_MESSAGES/django.po`
 
 * **Traduzindo**
 
