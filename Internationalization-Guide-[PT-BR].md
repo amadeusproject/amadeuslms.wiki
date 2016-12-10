@@ -40,7 +40,7 @@ A template tag `{% trans %}` pode ser inserida em valores constantes ou variáve
 
 Para gerar os arquivos de tradução, basta executar através do diretório raíz o comando: 
 ```shell
-$ python manage.py makemessages -l pt_BR
+$ django-admin makemessages -l pt_BR
 ``` 
 Onde "pt_BR" é a língua desejada para obter a tradução. Como resultado, será gerado (ou atualizado) dentro de cada app do Amadeus o arquivo `locale/pt_BR/LC_MESSAGES/django.po`
 
@@ -55,6 +55,21 @@ Cada arquivo `locale/pt_BR/LC_MESSAGES/django.po` contém um cabeçalho iniciado
 
 Onde '#' corresponde ao local de origem do arquivo, msgid é a mensagem original a ser traduzida e msgstr é a tradução referente na aquela língua. Basta adicionar a tradução entre as aspas da linha 3.
 
+* **Atualizando os arquivos de tradução** 
+
+Caso sejam adicionados novos rótulos após gerado o arquivo inicial de tradução, é necessário executar o comando responsável por reexaminar todos códigos Python e Templates procurando por novos rótulos e atualizações:
+
+```shell
+$ django-admin makemessages -a
+``` 
+
+* **Concluindo o processo de tradução**
+
+Após concluídas todas modificações e edições, é necessário rodar o comando responsável por compilar as mudanças realizadas de maneira a tornar mais eficiente o processo de tradução:
+
+```shell
+$ django-admin compilemessages
+``` 
 
 ## Exemplo
 
