@@ -71,6 +71,8 @@ Após concluídas todas modificações e edições, é necessário rodar o coman
 $ django-admin compilemessages
 ``` 
 
+Depois desse processo, as traduções estão prontas para serem usadas!
+
 ## Exemplo
 
 ```python
