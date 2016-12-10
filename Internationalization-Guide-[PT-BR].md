@@ -65,7 +65,7 @@ $ django-admin makemessages -a
 
 * **Concluindo o processo de tradução**
 
-Após concluídas todas modificações e edições, é necessário rodar o comando responsável por compilar as mudanças realizadas de maneira a tornar mais eficiente o processo de tradução:
+Após concluídas todas modificações e edições, é necessário rodar o comando(dentro de cada app) responsável por compilar as mudanças realizadas de maneira a tornar mais eficiente o processo de tradução:
 
 ```shell
 $ django-admin compilemessages
