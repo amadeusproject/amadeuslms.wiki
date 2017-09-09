@@ -1,5 +1,11 @@
 ## 1. Docker
-O Docker possui um Daemon para gerenciamento de conteiners. Sua instalação possui uma documentação oficial e pode ser conferida nas páginas:
+O Docker é uma plataforma de containers de software, que seriam basicamente uma maneira de se "empacotar" software em um formato que possam ser executados de maneira isolada em relação ao sistema operacional, diferente de máquinas virtuais, que acoplam um sistema operacional completo. 
+
+Utilizamos o Docker para eliminar os problemas relacionados ao famoso caso de "funciona na minha máquina", pois sua execução independe do sistema operacional do usuário, garantindo que o sistema vai ser executado de maneira eficiente e da mesma maneira todas as vezes que alguém executá-lo.
+
+## 1.1 Instalação do Docker:
+
+O Docker possui um Daemon para gerenciamento de containers. Sua instalação possui uma documentação oficial e pode ser conferida nas páginas:
 
 [Instalando Docker no Windows](https://docs.docker.com/docker-for-windows/)
 
@@ -7,15 +13,16 @@ O Docker possui um Daemon para gerenciamento de conteiners. Sua instalação pos
 
 [Instalando Docker no Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
 
-## 2. Importando conteiner Docker do Amadeus LMS
+## 2. Importando container Docker do Amadeus LMS
 
-Com o Docker instalado, é possível importar uma imagem pré-configurada do Amadeus LMS comos seguintes comandos:
+Com o Docker instalado, é possível importar uma imagem pré-configurada do Amadeus LMS com os seguintes comandos:
 
 Baixe a imagem diretamente do repositório do Amadeus LMS:
+**Caso esteja usando windows, não é necessário o comando 'sudo' **
 ``` bash
 sudo docker pull filipecmedeiros/amadeus:1.0
 ```
-Execute o conteiner:
+Execute o container:
 ``` bash
 sudo docker run -itp 8000:80 filipecmedeiros/amadeus:1.0
 ```
@@ -25,7 +32,7 @@ Inicie o banco de dados Postgres e o servidor web Nginx:
 /etc/init.d/nginx start
 ``` 
 
-Obs.: Espere alguns minutos até o servidor iniciar.
+Obs.: Espere até o servidor iniciar.
 
 Execute o Amadeus:
 ``` bash
@@ -35,16 +42,16 @@ gunicorn amadeus.wsgi:application
 
 Para sair do docker e continuar com o Amadeus LMS executando no container só é preciso apertar crtl + p + q.
 
-## 3. Exportando conteiner Docker com Amadeus
+## 3. Exportando container Docker com Amadeus
 
 Para gerar sua própria imagem do Amadeus, disponibilizamos um exemplo utilizando Ubuntu 16.04 LTS + Postgres + Nginx:
 
-### 3.1 Preparando o conteiner
+### 3.1 Preparando o container
 Faça o download de uma imagem do ubuntu:
 ``` bash
 sudo docker pull ubuntu:16.04
 ```
-Execute o conteiner a partir da imagem do ubuntu que acabou de ser baixada:
+Execute o container a partir da imagem do ubuntu que acabou de ser baixada:
 ``` bash
 sudo docker run -itp 8000:80 ubuntu:16.04
 ```
@@ -56,7 +63,7 @@ A linguagem padrão utilizada é ASC II, faça a migração para UTF-8:
 ``` bash
 export LANG=C.UTF-8
 ```
-Após estes passos, o conteiner está preparado para fazer o download dos softwares e dependências
+Após estes passos, o container está preparado para fazer o download dos softwares e dependências
 necessárias:
 ``` bash
 apt-get install nano gettext nginx python3 python3-pip git postgresql postgresql-contrib libpq-dev
