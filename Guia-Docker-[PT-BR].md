@@ -127,7 +127,11 @@ DATABASES = {
 	}
 }
  ```
-Aplique as migrações do Amadeus ao banco de dados:
+Instale as dependências do Amadeus LMS:
+``` bash
+pip3 install -r requirements.txt
+```
+Aplique as migrações do Amadeus LMS ao banco de dados:
 ```bash
 cd amadeuslms/
 python3 manage.py migrate
