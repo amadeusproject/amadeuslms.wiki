@@ -97,7 +97,7 @@ CREATE ROLE amadeus_admin WITH LOGIN SUPERUSER PASSWORD 'amadeus';
 ```
 Para sair, execute:
 ``` sql
-/q
+\q
 ```
 E em seguida, para sair do usuário Postgres:
 ``` bash
