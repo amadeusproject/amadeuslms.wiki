@@ -13,9 +13,19 @@ O Docker possui um Daemon para gerenciamento de containers. Sua instalação pos
 
 [Instalando Docker no Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
 
-## 2. Baixando Amadeus LMS
+## 2. Baixar código-fonte do Amadeus
 
 Para baixar o source code do Amadeus, é necessário uma conta no github e chaves SSH (por motivos de segurança). Caso você não possua uma conta no github, só criar em:
 
 Caso você não possua chaves SSH, só seguir um dos tutoriais abaixo:
+
+## 3. Setar o local_settings.py
+
+## 4. Rodar o container através do docker-compose
+
+## 5. realizando testes básicos
+
+####  5.1 Atualização automática de código-fonte
+
+####  5.2 Ambiente separado 
 
