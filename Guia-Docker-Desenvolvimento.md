@@ -13,6 +13,12 @@ O Docker possui um Daemon para gerenciamento de containers. Sua instalação pos
 
 [Instalando Docker no Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
 
+## 1.2  Instalar Docker-compose
+
+o docker-compose é o responsável pela junção e orquestramento de vários containers docker no mesmo espaço (há outros melhores, como Kubernetes mas não necessários para o nosso caso.)
+
+Segue a lista de tutoriais de instalação:
+https://docs.docker.com/compose/install/#install-compose
 ## 2. Baixar código-fonte do Amadeus
 
 Para baixar o source code do Amadeus, é necessário uma conta no github e chaves SSH (por motivos de segurança). Caso você não possua uma conta no github, só criar em:
