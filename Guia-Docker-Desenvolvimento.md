@@ -27,11 +27,29 @@ Caso você não possua chaves SSH, só seguir um dos tutoriais abaixo:
 
 ## 3. Setar o local_settings.py
 
+O local_settings.py é um arquivo localizado dentro da pasta amadeus, onde também se encontra o arquivo settings.py.
+Nele você deve inserir as configurações dos banco de dados de desenvolvimento, segue abaixo:
+
+`DATABASES = {`
+    `'default': {`
+        `'ENGINE': 'django.db.backends.postgresql',`
+        `'NAME': 'postgres',`
+        `'USER': 'postgres',`
+        `'HOST': 'db',`
+        `'PORT': 5432,`
+    `}`
+`}`
+
+
 ## 4. Rodar o container através do docker-compose
 
+Para rodar o container, só navegar até a pasta raiz do projeto e rodar o comando:
+`docker-compose up --build`.
+Com isso, só esperar os containers rodarem.
+
 ## 5. realizando testes básicos
-
-####  5.1 Atualização automática de código-fonte
-
-####  5.2 Ambiente separado 
-
+Os testes que devem ser realizados são simples:
+ 1. Testar se a tela inicial do amadeus é mostrada no caminho **localhost:8000**
+2. Logar no sistema com o usuário admin padrão: 
+2.1 username: admin@amadeus.com
+2.2 senha: admin
