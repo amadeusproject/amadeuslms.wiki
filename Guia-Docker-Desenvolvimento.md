@@ -23,7 +23,12 @@ https://docs.docker.com/compose/install/#install-compose
 
 Para baixar o source code do Amadeus, é necessário uma conta no github e chaves SSH (por motivos de segurança). Caso você não possua uma conta no github, só criar em:
 
-Caso você não possua chaves SSH, só seguir um dos tutoriais abaixo:
+https://github.com/join
+
+
+Caso você não possua chaves SSH, só seguir os tutoriais abaixo, um por um:
+
+https://help.github.com/articles/connecting-to-github-with-ssh/
 
 ## 3. Setar o local_settings.py
 
