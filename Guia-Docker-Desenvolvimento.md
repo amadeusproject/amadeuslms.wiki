@@ -28,6 +28,8 @@ Caso você não possua chaves SSH, só seguir um dos tutoriais abaixo:
 ## 3. Setar o local_settings.py
 
 O local_settings.py é um arquivo localizado dentro da pasta amadeus, onde também se encontra o arquivo settings.py.
+**Caso ele não existe, pode criá-lo vazio mesmo**.
+
 Nele você deve inserir as configurações dos banco de dados de desenvolvimento, segue abaixo:
 
 `DATABASES = {`
