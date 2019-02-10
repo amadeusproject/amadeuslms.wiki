@@ -60,5 +60,5 @@ Com isso, só esperar os containers rodarem.
 Os testes que devem ser realizados são simples:
  1. Testar se a tela inicial do amadeus é mostrada no caminho **localhost:8000**
 2. Logar no sistema com o usuário admin padrão: 
-2.1 username: admin@amadeus.com
-2.2 senha: admin
+* 2.1 username: admin@amadeus.com
+* 2.2 senha: admin
