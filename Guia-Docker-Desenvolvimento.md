@@ -52,7 +52,7 @@ Nele você deve inserir as configurações dos banco de dados de desenvolvimento
 
 Para rodar o container, só navegar até a pasta raiz do projeto e rodar o comando:\
 
-`sudo docker-compose up --build`.
+`sudo docker-compose up --build .`
 \
 Com isso, só esperar os containers rodarem.
 
