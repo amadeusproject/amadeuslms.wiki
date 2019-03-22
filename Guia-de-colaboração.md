@@ -2,6 +2,14 @@
 
 ## 1 - COMEÇANDO O PROJETO
 
+
+
+**Antes de começar o projeto instale:**
+* Python 3.5
+* Pip
+* Virtualenv
+* Postgres
+
 ### 1.1 - Clonando o projeto
 
 * Vá para a pasta onde queres guardar o projeto
