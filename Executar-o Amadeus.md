@@ -1,4 +1,3 @@
-# Executar o Amadeus
 O objetivo deste artigo é ensinar como fazer para executar o Amadeus em um computador, utilizando o código do projeto disponível no Github e o Docker Compose para executar o Amadeus no computador.
 Antes de ir para o passo a passo de execução do Amadeus, primeiro precisamos verificar se o Docker Compose já está instalado no seu computador e caso ainda não esteja instalado, é necessário instalar ele.
 ## Docker Compose no MacOs
