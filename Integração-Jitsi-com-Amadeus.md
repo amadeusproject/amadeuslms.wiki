@@ -1,4 +1,4 @@
-Um dos recursos oferecidos pelo Amadeus é a possibilidade de realizar web conferências através da aplicação de software livre e código aberto multiplataforma para voz, videoconferência e mensageiro instantâneo [Jitsi](https://jitsi.org/). Este artigo demonstra como configurar essa integração, além de mostrar os passos para efetivamente criar e acessar uma web conferência através do Amadeus.
+Um dos recursos oferecidos pelo Amadeus é a possibilidade de realizar web conferências através da aplicação de software livre e código aberto multiplataforma para voz, videoconferência e mensageiro instantâneo [Jitsi](https://jitsi.org/). Este artigo demonstra como configurar essa integração, além de mostrar os passos para efetivamente criar e acessar uma web conferência através do Amadeus. O conteúdo foi elaborado por Erik Zambom e contou com apoio da Comunidade do Software Público e-Cidade.
 
 # Configurando o Jitsi no Amadeus
 
